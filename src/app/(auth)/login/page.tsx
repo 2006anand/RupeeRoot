@@ -32,18 +32,22 @@ function LoginFormContent() {
 
   async function onSubmit(values: LoginValues) {
     setServerError(null);
-    const res = await fetch("/api/auth/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(values),
-    });
-    const json = await res.json();
-    if (!res.ok || !json.success) {
-      setServerError(json?.error?.message ?? "Invalid email or password");
-      return;
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+      const json = await res.json().catch(() => null);
+      if (!res.ok || !json?.success) {
+        setServerError(json?.error?.message ?? "Unable to sign in right now. Please try again.");
+        return;
+      }
+      router.push(nextPath.startsWith("/") ? nextPath : "/dashboard");
+      router.refresh();
+    } catch {
+      setServerError("Network error while signing in. Please try again.");
     }
-    router.push(nextPath.startsWith("/") ? nextPath : "/dashboard");
-    router.refresh();
   }
 
   return (

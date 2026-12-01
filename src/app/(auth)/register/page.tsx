@@ -35,18 +35,22 @@ export default function RegisterPage() {
 
   async function onSubmit(values: RegisterValues) {
     setServerError(null);
-    const res = await fetch("/api/auth/register", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(values),
-    });
-    const json = await res.json();
-    if (!res.ok || !json.success) {
-      setServerError(json?.error?.message ?? "Unable to create account");
-      return;
+    try {
+      const res = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+      const json = await res.json().catch(() => null);
+      if (!res.ok || !json?.success) {
+        setServerError(json?.error?.message ?? "Unable to create account right now. Please try again.");
+        return;
+      }
+      router.push("/dashboard");
+      router.refresh();
+    } catch {
+      setServerError("Network error while creating your account. Please try again.");
     }
-    router.push("/dashboard");
-    router.refresh();
   }
 
   return (

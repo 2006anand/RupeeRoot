@@ -81,15 +81,12 @@ npm run test:e2e
 
 ## Production & Vercel Deployment
 
-1. Provision a managed PostgreSQL database (Neon, Supabase, RDS, or Vercel Postgres).
-2. Set `DATABASE_URL`, `AUTH_SECRET` (32+ random characters), `AUTH_URL`, `NEXT_PUBLIC_APP_URL`, and `CRON_SECRET` in your deployment environment.
-3. Run migrations during release:
-   ```bash
-   npx prisma migrate deploy
-   ```
-4. Build and start:
-   ```bash
-   npm run build
-   npm run start
-   ```
+1. Provision a managed PostgreSQL database (Neon, Supabase, RDS, or Vercel Postgres / Storage).
+2. In Vercel **Project Settings → Environment Variables**, configure:
+   - `DATABASE_URL` (PostgreSQL connection string with `?sslmode=require`; `POSTGRES_PRISMA_URL` / `POSTGRES_URL` from Vercel Storage are also supported automatically)
+   - `AUTH_SECRET` (random 32+ character string, required in production for signing session cookies)
+   - `AUTH_URL` and `NEXT_PUBLIC_APP_URL` (e.g. `https://rupee-root.vercel.app`)
+   - `CRON_SECRET` (optional secret for `/api/recurring/process`)
+3. On Vercel deployments (`VERCEL=1`), `npm run build` (`scripts/vercel-build.mjs`) automatically runs `prisma generate`, `prisma migrate deploy`, and `next build`.
+4. Verify deployment readiness at `GET /api/health` (`{"success":true,"data":{"status":"healthy","database":"connected","authSecretConfigured":true}}`).
 5. Optionally configure a daily Vercel Cron job calling `POST /api/recurring/process` with `Authorization: Bearer <CRON_SECRET>`.

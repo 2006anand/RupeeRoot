@@ -30,8 +30,8 @@ export default function ForgotPasswordPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
       });
-      const json = await res.json();
-      if (!res.ok || !json.success) {
+      const json = await res.json().catch(() => null);
+      if (!res.ok || !json?.success) {
         setError(json?.error?.message ?? "Request failed");
       } else {
         setMessage(json.data.message);
@@ -40,6 +40,8 @@ export default function ForgotPasswordPage() {
         }
         setStep("reset");
       }
+    } catch {
+      setError("Network error. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -56,12 +58,14 @@ export default function ForgotPasswordPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ token, password: newPassword }),
       });
-      const json = await res.json();
-      if (!res.ok || !json.success) {
+      const json = await res.json().catch(() => null);
+      if (!res.ok || !json?.success) {
         setError(json?.error?.message ?? "Could not reset password");
       } else {
         router.push("/login");
       }
+    } catch {
+      setError("Network error. Please try again.");
     } finally {
       setLoading(false);
     }
