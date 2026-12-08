@@ -1,0 +1,379 @@
+/* Compact side-by-side "How it works" cards — Aqua Breeze theme */
+
+.rr-hiw-section {
+  padding: var(--space-10) 0;
+}
+
+.rr-hiw-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+  align-items: stretch;
+}
+
+.rr-hiw-card {
+  position: relative;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 18px 44px rgba(47, 100, 112, 0.09);
+  overflow: hidden;
+  padding: clamp(1.5rem, 2.8vw, 2.15rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* Soft pastel gradient blobs behind visual content */
+.rr-hiw-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(42px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.52;
+}
+
+.rr-hiw-blob-a {
+  width: 230px;
+  height: 230px;
+  top: -60px;
+  left: -45px;
+  background: radial-gradient(circle, rgba(60, 195, 218, 0.28) 0%, rgba(229, 246, 250, 0) 72%);
+}
+
+.rr-hiw-blob-b {
+  width: 250px;
+  height: 250px;
+  bottom: -70px;
+  right: -50px;
+  background: radial-gradient(circle, rgba(244, 114, 182, 0.2) 0%, rgba(167, 139, 250, 0.12) 48%, rgba(255, 255, 255, 0) 75%);
+}
+
+.rr-hiw-blob-c {
+  width: 200px;
+  height: 200px;
+  top: 40%;
+  right: 10%;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.14) 0%, rgba(255, 255, 255, 0) 72%);
+}
+
+.rr-hiw-card-head {
+  position: relative;
+  z-index: 1;
+  padding-left: var(--space-4);
+}
+
+.rr-hiw-card-head::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--accent-primary) 0%, var(--text-primary) 100%);
+}
+
+.rr-hiw-step-num {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--status-info);
+  background: var(--status-info-bg);
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.rr-hiw-card-head h3 {
+  margin: 0 0 var(--space-1);
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.rr-hiw-step-desc {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.rr-hiw-card-body {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding-top: var(--space-1);
+}
+
+/* ================================
+   Component 1: Wealth Card Stack
+   ================================ */
+.rr-wealth-widget {
+  width: 100%;
+  max-width: 344px;
+  margin: 0 auto;
+}
+
+.rr-wealth-header {
+  text-align: center;
+  margin-bottom: var(--space-4);
+}
+
+.rr-wealth-label {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.rr-wealth-total {
+  font-size: clamp(1.9rem, 3vw, 2.35rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+
+.rr-wealth-cards-stage {
+  position: relative;
+  height: 266px;
+  width: 100%;
+}
+
+.rr-wealth-card {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 142px;
+  border-radius: 18px;
+  padding: 1rem 1.2rem;
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  will-change: transform, opacity;
+}
+
+.rr-wealth-card--savings {
+  top: 0;
+  z-index: 1;
+  background: linear-gradient(135deg, #f472b6 0%, #db2777 100%);
+}
+
+.rr-wealth-card--bank {
+  top: 60px;
+  z-index: 2;
+  background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+}
+
+.rr-wealth-card--cash {
+  top: 120px;
+  z-index: 3;
+  background: linear-gradient(135deg, #274852 0%, #0f1f26 100%);
+}
+
+.rr-wealth-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.rr-wealth-card-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.rr-wealth-card-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rr-wealth-card-amount {
+  font-size: var(--text-base);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.rr-wealth-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--text-xs);
+  opacity: 0.88;
+}
+
+/* ================================
+   Component 2: Expense Donut Chart
+   ================================ */
+.rr-donut-widget {
+  width: 100%;
+  max-width: 356px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.rr-donut-wrap {
+  position: relative;
+  width: 176px;
+  height: 176px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rr-donut-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.rr-donut-track {
+  fill: none;
+  stroke: #e9eff2;
+  stroke-width: 20;
+}
+
+.rr-donut-segment {
+  fill: none;
+  stroke-width: 20;
+  stroke-linecap: butt;
+  will-change: stroke-dashoffset;
+}
+
+.rr-donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.rr-donut-center-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.rr-donut-center-total {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.rr-donut-legend-card {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(47, 100, 112, 0.07);
+  padding: 0.6rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.rr-donut-legend-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.22rem 0.1rem;
+  opacity: 0.25;
+  will-change: opacity;
+}
+
+.rr-donut-legend-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rr-donut-legend-name {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.rr-donut-legend-amount {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.rr-donut-legend-pct {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: var(--bg-page);
+  border-radius: var(--radius-full);
+  padding: 0.16rem 0.5rem;
+  min-width: 44px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ================================
+   Mobile (< 768px): Stacked cards
+   ================================ */
+@media (max-width: 767px) {
+  .rr-hiw-section {
+    padding: var(--space-8) 0;
+  }
+
+  .rr-hiw-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .rr-hiw-card {
+    padding: 1.35rem 1.05rem;
+  }
+
+  .rr-hiw-wealth-stage,
+  .rr-wealth-cards-stage {
+    height: 256px;
+  }
+}

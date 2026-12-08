@@ -1,0 +1,508 @@
+/* Dashboard Preview section — Native Aqua Breeze web layout */
+
+.rr-dp-section {
+  padding: 96px 0;
+}
+
+.rr-dp-heading {
+  text-align: center;
+  margin-bottom: var(--space-8);
+}
+
+.rr-dp-heading h2 {
+  margin: 0 0 var(--space-2);
+  font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.rr-dp-heading p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-base);
+}
+
+.rr-dp-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.rr-dp-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  will-change: transform, opacity;
+}
+
+.rr-dp-card:hover {
+  transform: translate3d(0, -6px, 0);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--border-strong);
+}
+
+.rr-dp-span-8 { grid-column: span 8; }
+.rr-dp-span-4 { grid-column: span 4; }
+
+.rr-dp-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: 20px;
+}
+
+.rr-dp-card-title {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.rr-dp-card-sub {
+  margin-top: 3px;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.rr-dp-card-amount {
+  text-align: right;
+  font-size: var(--text-lg);
+  font-weight: 800;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rr-dp-card-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.rr-dp-card-badge--up {
+  background: var(--status-income-bg);
+  color: var(--status-income);
+}
+
+.rr-dp-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+/* ===========================
+   Row 1, Card 1: Trend Line Chart
+   =========================== */
+.rr-dp-chart-wrap {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 224px;
+}
+
+.rr-dp-trend-svg {
+  width: 100%;
+  height: 230px;
+  display: block;
+  overflow: visible;
+}
+
+.rr-dp-gridline {
+  stroke: var(--border-subtle);
+  stroke-dasharray: 4 4;
+  stroke-width: 1;
+}
+
+.rr-dp-axis-label {
+  fill: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.rr-dp-trend-area {
+  opacity: 0;
+  will-change: opacity;
+}
+
+.rr-dp-trend-line {
+  fill: none;
+  stroke: #2589a8;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rr-dp-trend-point {
+  fill: #ffffff;
+  stroke: #2589a8;
+  stroke-width: 2.5;
+  opacity: 0;
+}
+
+/* ===========================
+   Row 1, Card 2: Progress Rings
+   =========================== */
+.rr-dp-rings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: auto 0;
+}
+
+.rr-dp-ring-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--bg-page);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.rr-dp-ring-box {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+}
+
+.rr-dp-ring-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.rr-dp-ring-track {
+  fill: none;
+  stroke: #dce9ee;
+  stroke-width: 7.5;
+}
+
+.rr-dp-ring-arc {
+  fill: none;
+  stroke-width: 7.5;
+  stroke-linecap: round;
+  will-change: stroke-dashoffset;
+}
+
+.rr-dp-ring-pct {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.rr-dp-ring-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.rr-dp-ring-title {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.rr-dp-ring-sub {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.rr-dp-ring-val {
+  font-size: var(--text-base);
+  font-weight: 800;
+  color: var(--text-primary);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===========================
+   Row 2, Card 3: Recent Transactions
+   =========================== */
+.rr-dp-tx-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rr-dp-tx-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  will-change: opacity, transform;
+}
+
+.rr-dp-tx-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.rr-dp-tx-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.rr-dp-tx-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rr-dp-tx-icon--in {
+  background: var(--status-income-bg);
+  color: var(--status-income);
+}
+
+.rr-dp-tx-icon--out {
+  background: var(--status-expense-bg);
+  color: var(--status-expense);
+}
+
+.rr-dp-tx-name {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rr-dp-tx-meta {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.rr-dp-tx-amount {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ===========================
+   Row 2, Card 4: Calendar
+   =========================== */
+.rr-dp-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  width: 100%;
+}
+
+.rr-dp-cal-dow {
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding-bottom: 4px;
+}
+
+.rr-dp-cal-cell {
+  min-height: 40px;
+  border-radius: 8px;
+  padding: 4px 2px;
+  background: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.rr-dp-cal-cell--empty {
+  background: transparent;
+}
+
+.rr-dp-cal-cell--active {
+  background: var(--accent-soft);
+  border: 1px solid rgba(60, 195, 218, 0.35);
+}
+
+.rr-dp-cal-cell--income {
+  background: var(--status-income-bg);
+  border: 1px solid rgba(31, 138, 104, 0.28);
+}
+
+.rr-dp-cal-day {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.rr-dp-cal-amt {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rr-dp-cal-cell--income .rr-dp-cal-amt {
+  color: var(--status-income);
+}
+
+/* ===========================
+   Row 2, Card 5: Spending by Category
+   =========================== */
+.rr-dp-cat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: auto 0;
+}
+
+.rr-dp-cat-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  will-change: opacity, transform;
+}
+
+.rr-dp-cat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rr-dp-cat-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.rr-dp-cat-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.rr-dp-cat-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rr-dp-cat-amount {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.rr-dp-cat-pct {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--text-secondary);
+  min-width: 34px;
+  text-align: right;
+}
+
+.rr-dp-cat-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg-surface-subtle);
+  overflow: hidden;
+}
+
+.rr-dp-cat-fill {
+  height: 100%;
+  border-radius: 999px;
+  transform-origin: left center;
+}
+
+/* ===========================
+   Tablet (768px - 1023px)
+   =========================== */
+@media (max-width: 1023px) and (min-width: 768px) {
+  .rr-dp-span-8 {
+    grid-column: span 12;
+  }
+
+  .rr-dp-span-4 {
+    grid-column: span 6;
+  }
+
+  /* If there is an odd number of remaining cards, make an orphan last card full width */
+  .rr-dp-card:not(:first-child):nth-child(even):last-child {
+    grid-column: span 12;
+  }
+}
+
+/* ===========================
+   Mobile (< 768px)
+   =========================== */
+@media (max-width: 767px) {
+  .rr-dp-section {
+    padding: 64px 0;
+  }
+
+  .rr-dp-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .rr-dp-span-8,
+  .rr-dp-span-4 {
+    grid-column: span 1;
+  }
+
+  .rr-dp-card {
+    padding: 20px;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 767px) {
+  .rr-dp-section {
+    margin-inline: calc(16px - clamp(1rem, 3vw, 2.25rem));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rr-dp-card {
+    transition: none;
+  }
+}

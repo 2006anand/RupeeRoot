@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics — RupeeRoot</title>
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div class="rr-sidebar-backdrop" id="rr-sidebar-backdrop"></div>
+  <div class="rr-app">
+    <aside class="rr-sidebar" id="rr-sidebar"></aside>
+    <div class="rr-content-col">
+      <header class="rr-header" id="rr-header"></header>
+      <main class="rr-main rr-stack">
+        <section class="rr-card">
+          <div class="rr-toolbar">
+            <div class="rr-field" style="min-width:160px; margin-bottom:0;">
+              <label class="rr-label" for="a-start">Start Date</label>
+              <input class="rr-input" id="a-start" type="date" />
+            </div>
+            <div class="rr-field" style="min-width:160px; margin-bottom:0;">
+              <label class="rr-label" for="a-end">End Date</label>
+              <input class="rr-input" id="a-end" type="date" />
+            </div>
+            <button type="button" class="rr-btn rr-btn-primary" id="a-apply">Apply Filter</button>
+            <button type="button" class="rr-btn rr-btn-secondary" id="a-reset">Reset</button>
+          </div>
+        </section>
+
+        <section class="rr-kpi-grid">
+          <article class="rr-card">
+            <div class="rr-kpi-label">Filtered Income</div>
+            <div class="rr-kpi-value text-income" id="a-income">&#8377;0</div>
+          </article>
+          <article class="rr-card">
+            <div class="rr-kpi-label">Filtered Expenses</div>
+            <div class="rr-kpi-value text-expense" id="a-expenses">&#8377;0</div>
+          </article>
+          <article class="rr-card">
+            <div class="rr-kpi-label">Net Savings</div>
+            <div class="rr-kpi-value" id="a-savings">&#8377;0</div>
+          </article>
+          <article class="rr-card">
+            <div class="rr-kpi-label">Savings Rate</div>
+            <div class="rr-kpi-value" id="a-rate">0%</div>
+          </article>
+        </section>
+
+        <section class="rr-card" id="analytics-radial-expense-card"></section>
+
+        <section class="rr-grid-2">
+          <article class="rr-card">
+            <div class="rr-card-header">
+              <h2 class="rr-card-title">Monthly Income vs Expense</h2>
+            </div>
+            <div class="rr-chart-box" id="a-monthly-wrap"><canvas id="a-monthly-chart"></canvas></div>
+            <div class="rr-empty-state" id="a-monthly-empty" style="display:none;"><p>No monthly data in this range.</p></div>
+          </article>
+          <article class="rr-card">
+            <div class="rr-card-header">
+              <h2 class="rr-card-title">Expense by Category</h2>
+            </div>
+            <div class="rr-chart-box" id="a-cat-wrap"><canvas id="a-cat-chart"></canvas></div>
+            <div class="rr-empty-state" id="a-cat-empty" style="display:none;"><p>No expense data in this range.</p></div>
+          </article>
+        </section>
+
+        <section class="rr-card" id="analytics-radial-expense-card"></section>
+
+        <section class="rr-grid-2">
+          <article class="rr-card">
+            <div class="rr-card-header">
+              <h2 class="rr-card-title">Weekly Spending &amp; Savings Trend</h2>
+            </div>
+            <div class="rr-chart-box" id="a-weekly-wrap"><canvas id="a-weekly-chart"></canvas></div>
+            <div class="rr-empty-state" id="a-weekly-empty" style="display:none;"><p>No weekly trend data yet.</p></div>
+          </article>
+          <article class="rr-card">
+            <div class="rr-card-header">
+              <h2 class="rr-card-title">Category Breakdown</h2>
+            </div>
+            <div id="a-cat-table">
+              <div class="rr-empty-state"><p>Add transactions to see category percentages.</p></div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/shell.js"></script>
+  <script src="/js/radial-chart.js"></script>
+  <script src="/js/analytics.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Financial Health Score — RupeeRoot</title>
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div class="rr-sidebar-backdrop" id="rr-sidebar-backdrop"></div>
+  <div class="rr-app">
+    <aside class="rr-sidebar" id="rr-sidebar"></aside>
+    <div class="rr-content-col">
+      <header class="rr-header" id="rr-header"></header>
+      <main class="rr-main rr-stack">
+        <section class="rr-card" id="hs-loading">
+          <div class="rr-empty-state" style="padding:var(--space-8) var(--space-4);">
+            <h3>Calculating your Financial Health Score...</h3>
+            <p style="margin-bottom:0;">Analyzing the last 3 full months of transactions, budgets, emergency fund, and IOUs.</p>
+          </div>
+        </section>
+
+        <section class="rr-card" id="hs-error" style="display:none;">
+          <div class="rr-empty-state">
+            <h3>Could not load Health Score</h3>
+            <p id="hs-error-msg">Something went wrong while fetching your score.</p>
+            <button type="button" class="rr-btn rr-btn-primary rr-btn-sm" id="hs-retry">Try again</button>
+          </div>
+        </section>
+
+        <section class="rr-card" id="hs-empty" style="display:none;">
+          <div class="rr-empty-state">
+            <div class="rr-empty-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+            </div>
+            <h3>Not enough history yet</h3>
+            <p id="hs-empty-msg"></p>
+            <div class="rr-landing-actions" style="justify-content:center;">
+              <a href="/transactions.html" class="rr-btn rr-btn-primary rr-btn-sm">Add Transactions</a>
+              <a href="/budgets.html" class="rr-btn rr-btn-secondary rr-btn-sm">Set Budgets</a>
+              <a href="/goals.html" class="rr-btn rr-btn-secondary rr-btn-sm">Set Emergency Goal</a>
+            </div>
+          </div>
+        </section>
+
+        <div id="hs-content" class="rr-stack" style="display:none;">
+          <div id="hs-notices"></div>
+
+          <section class="rr-grid-2">
+            <article class="rr-card" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
+              <div class="rr-card-header" style="width:100%;">
+                <h2 class="rr-card-title">Overall Score</h2>
+                <span class="rr-badge" id="hs-band-badge">-</span>
+              </div>
+              <div class="rr-gauge-wrap">
+                <canvas id="hs-gauge-chart"></canvas>
+                <div class="rr-gauge-center">
+                  <div class="rr-kpi-value" id="hs-score-num" style="font-size:2.4rem;">-</div>
+                  <div class="text-muted" id="hs-band-label" style="font-size:var(--text-xs); font-weight:700; letter-spacing:0.04em;">OUT OF 100</div>
+                </div>
+              </div>
+              <p class="text-secondary" style="margin:var(--space-3) 0 0; font-size:var(--text-xs);">
+                Scored across savings rate, last full month budgets, emergency fund buffer, and debt load.
+              </p>
+            </article>
+
+            <article class="rr-card">
+              <div class="rr-card-header">
+                <h2 class="rr-card-title">Actionable Tips</h2>
+                <span class="rr-badge rr-badge-info">Top actions</span>
+              </div>
+              <div id="hs-tips-list" class="rr-stack" style="gap:var(--space-3);"></div>
+            </article>
+          </section>
+
+          <section class="rr-card">
+            <div class="rr-card-header">
+              <h2 class="rr-card-title">Score Breakdown</h2>
+              <span class="text-muted" style="font-size:var(--text-xs);">Weights automatically rescale if a category has no data</span>
+            </div>
+            <div id="hs-components-list" class="rr-stack" style="gap:var(--space-4);"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/shell.js"></script>
+  <script src="/js/health-score.js"></script>
+</body>
+</html>

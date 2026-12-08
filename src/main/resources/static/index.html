@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RupeeRoot — Track Money, Control Spending, Build Savings</title>
+  <link rel="icon" type="image/png" href="/images/rupeeroot-logo.png" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/how-it-works.css" />
+  <link rel="stylesheet" href="/css/dashboard-preview.css" />
+</head>
+<body id="top">
+  <header class="rr-home-header">
+    <div class="rr-container">
+      <nav class="rr-landing-nav" aria-label="Primary">
+        <a href="/" class="rr-brand" style="padding:0;">
+          <span class="rr-brand-mark" aria-hidden="true">
+            <img src="/images/rupeeroot-logo.png" alt="RupeeRoot logo" class="rr-brand-logo" />
+          </span>
+          <span>RupeeRoot</span>
+        </a>
+
+        <div class="rr-home-links">
+          <a href="/" class="active">Home</a>
+          <a href="/dashboard.html" data-target-route="/dashboard.html">Dashboard</a>
+          <a href="/transactions.html" data-target-route="/transactions.html">Transactions</a>
+          <a href="/budgets.html" data-target-route="/budgets.html">Budgets</a>
+          <a href="/goals.html" data-target-route="/goals.html">Goals</a>
+          <a href="/recurring.html" data-target-route="/recurring.html">Recurring</a>
+          <a href="/splits.html" data-target-route="/splits.html">Split &amp; IOUs</a>
+          <a href="/analytics.html" data-target-route="/analytics.html">Analytics</a>
+          <a href="/health-score.html" data-target-route="/health-score.html">Health Score</a>
+        </div>
+
+        <div class="rr-landing-actions" id="home-guest-actions">
+          <button type="button" class="rr-btn rr-btn-ghost" data-open-auth="login">Sign in</button>
+          <button type="button" class="rr-btn rr-btn-primary" data-open-auth="register">Get started</button>
+        </div>
+
+        <div class="rr-landing-actions" id="home-user-actions" style="display:none;">
+          <a href="/dashboard.html" class="rr-btn rr-btn-primary">Open Dashboard</a>
+          <button type="button" class="rr-btn rr-btn-secondary" id="home-logout-btn">Sign out</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="rr-container">
+    <section class="rr-hero">
+      <div>
+        <h1>Track every rupee with calm clarity.</h1>
+        <p>Log daily income and expenses, stay ahead of monthly category budgets, split bills with friends, and grow your savings goals—all from one clean workspace.</p>
+        <div class="rr-landing-actions" style="flex-wrap:wrap; margin-bottom: var(--space-4);">
+          <button type="button" class="rr-btn rr-btn-primary" data-open-auth="register">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            Create free account
+          </button>
+          <button type="button" class="rr-btn rr-btn-secondary" data-open-auth="login">Sign in to dashboard</button>
+          <a href="#features" class="rr-btn rr-btn-ghost">Explore features</a>
+        </div>
+
+        <div class="rr-hero-figures" aria-label="RupeeRoot highlights">
+          <div class="rr-figure-card">
+            <div class="rr-figure-val">&#8377;0</div>
+            <div class="rr-figure-lbl">Forever free, no ads</div>
+          </div>
+          <div class="rr-figure-card">
+            <div class="rr-figure-val">10 Fields</div>
+            <div class="rr-figure-lbl">Expense categories</div>
+          </div>
+          <div class="rr-figure-card">
+            <div class="rr-figure-val">5 Views</div>
+            <div class="rr-figure-lbl">Weekly to annual</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rr-hero-visual">
+        <div class="rr-preview-card" aria-label="RupeeRoot dashboard preview">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-2); margin-bottom:var(--space-3);">
+            <span class="rr-badge rr-badge-info" id="preview-period-badge">Monthly Snapshot</span>
+            <div class="rr-period-tabs" role="group" aria-label="Preview timeframe">
+              <button type="button" class="rr-period-tab active" data-preview-mode="monthly">Monthly</button>
+              <button type="button" class="rr-period-tab" data-preview-mode="quarterly">Quarterly</button>
+            </div>
+          </div>
+          <div class="rr-preview-balance">
+            <div>
+              <div class="rr-kpi-label">Total balance</div>
+              <div class="rr-kpi-value" id="preview-balance" style="font-size:2.1rem;">&#8377;24,500</div>
+            </div>
+            <button type="button" class="rr-btn rr-btn-primary" data-target-route="/transactions.html">+ Add expense</button>
+          </div>
+          <div class="rr-stack" style="gap: var(--space-4);">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <span class="text-secondary" style="font-size:var(--text-sm);">Food &amp; Dining budget</span>
+                <span class="tabular-nums" id="preview-budget-text" style="font-size:var(--text-sm); font-weight:700;">&#8377;3,200 / &#8377;5,000</span>
+              </div>
+              <div class="rr-progress">
+                <div class="rr-progress-fill" id="preview-budget-bar" style="width:64%;"></div>
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--space-3);">
+              <div style="background:var(--bg-page); border-radius:var(--radius-md); padding:var(--space-3);">
+                <div class="text-muted" style="font-size:var(--text-xs);">Daily safe to spend</div>
+                <div class="tabular-nums" id="preview-safe-spend" style="font-weight:800; font-size:var(--text-lg);">&#8377;610 / day</div>
+              </div>
+              <div style="background:var(--bg-page); border-radius:var(--radius-md); padding:var(--space-3);">
+                <div class="text-muted" style="font-size:var(--text-xs);">Emergency Fund</div>
+                <div class="tabular-nums text-income" id="preview-ef-status" style="font-weight:800; font-size:var(--text-lg);">72% funded</div>
+              </div>
+            </div>
+
+            <div class="rr-preview-actions">
+              <button type="button" class="rr-btn rr-btn-secondary rr-btn-sm" data-target-route="/transactions.html">+ Log income</button>
+              <button type="button" class="rr-btn rr-btn-secondary rr-btn-sm" data-target-route="/budgets.html">Set budget</button>
+              <button type="button" class="rr-btn rr-btn-secondary rr-btn-sm" id="home-export-csv">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export CSV
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rr-section" id="features">
+      <div class="rr-section-heading">
+        <h2>Everything you need for daily money clarity</h2>
+        <p class="text-secondary" style="margin:0;">Designed around real Indian spending habits, UPI payments, and monthly budgets.</p>
+      </div>
+      <div class="rr-grid-3">
+        <a href="/transactions.html" class="rr-card rr-feature-card" data-target-route="/transactions.html">
+          <div>
+            <div class="rr-empty-icon" style="margin:0 0 var(--space-3);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7h12m0 0-4-4m4 4-4 4m0 6H4m0 0 4 4m-4-4 4-4"/></svg>
+            </div>
+            <h3 style="margin:0 0 var(--space-2); font-size:var(--text-lg);">Income &amp; Expense Ledger</h3>
+            <p class="text-secondary" style="margin:0; font-size:var(--text-sm);">Track salary, pocket money, scholarships, and UPI spends with search, filters, sorting, and CSV export.</p>
+          </div>
+          <span class="rr-feature-cta">Open Transactions &rarr;</span>
+        </a>
+        <a href="/budgets.html" class="rr-card rr-feature-card" data-target-route="/budgets.html">
+          <div>
+            <div class="rr-empty-icon" style="margin:0 0 var(--space-3);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/></svg>
+            </div>
+            <h3 style="margin:0 0 var(--space-2); font-size:var(--text-lg);">Smart Budgets &amp; Alerts</h3>
+            <p class="text-secondary" style="margin:0; font-size:var(--text-sm);">Set monthly category limits with server-side utilization math, daily safe-to-spend, and early warning alerts.</p>
+          </div>
+          <span class="rr-feature-cta">Open Budgets &rarr;</span>
+        </a>
+        <a href="/goals.html" class="rr-card rr-feature-card" data-target-route="/goals.html">
+          <div>
+            <div class="rr-empty-icon" style="margin:0 0 var(--space-3);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+            </div>
+            <h3 style="margin:0 0 var(--space-2); font-size:var(--text-lg);">Savings Goals &amp; Trends</h3>
+            <p class="text-secondary" style="margin:0; font-size:var(--text-sm);">Set target dates, add contributions anytime, and inspect interactive Chart.js monthly and category trends.</p>
+          </div>
+          <span class="rr-feature-cta">Open Goals &rarr;</span>
+        </a>
+        <a href="/recurring.html" class="rr-card rr-feature-card" data-target-route="/recurring.html">
+          <div>
+            <div class="rr-empty-icon" style="margin:0 0 var(--space-3);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+            </div>
+            <h3 style="margin:0 0 var(--space-2); font-size:var(--text-lg);">Recurring Bills &amp; Stipends</h3>
+            <p class="text-secondary" style="margin:0; font-size:var(--text-sm);">Keep PG rent, fiber bills, and monthly subscriptions visible with due-soon reminders and one-click logging.</p>
+          </div>
+          <span class="rr-feature-cta">Open Recurring &rarr;</span>
+        </a>
+        <a href="/splits.html" class="rr-card rr-feature-card" data-target-route="/splits.html">
+          <div>
+            <div class="rr-empty-icon" style="margin:0 0 var(--space-3);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+            </div>
+            <h3 style="margin:0 0 var(--space-2); font-size:var(--text-lg);">Split Expenses &amp; IOUs</h3>
+            <p class="text-secondary" style="margin:0; font-size:var(--text-sm);">Track what friends owe you or what you owe, and settle directly into your main transaction ledger.</p>
+          </div>
+          <span class="rr-feature-cta">Open Split &amp; IOUs &rarr;</span>
+        </a>
+        <a href="/analytics.html" class="rr-card rr-feature-card" data-target-route="/analytics.html">
+          <div>
+            <div class="rr-empty-icon" style="margin:0 0 var(--space-3);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </div>
+            <h3 style="margin:0 0 var(--space-2); font-size:var(--text-lg);">Analytics &amp; Sample Mode</h3>
+            <p class="text-secondary" style="margin:0; font-size:var(--text-sm);">Filter custom date ranges or load realistic INR sample data from Profile to explore every chart immediately.</p>
+          </div>
+          <span class="rr-feature-cta">Open Analytics &rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="how-it-works"></section>
+
+    <section id="dashboard-preview"></section>
+
+    <section class="rr-section" id="security">
+      <div class="rr-card" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--space-4); padding:var(--space-8);">
+        <div>
+          <h2 style="margin:0; font-size:var(--text-2xl);">Ready to organize your finances?</h2>
+        </div>
+        <div class="rr-landing-actions">
+          <button type="button" class="rr-btn rr-btn-secondary" data-open-auth="login">Sign in</button>
+          <button type="button" class="rr-btn rr-btn-primary" data-open-auth="register">Create free account</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rr-site-footer">
+    <div class="rr-container">
+      <div class="rr-footer-grid">
+        <div>
+          <a href="/" class="rr-brand" style="padding:0 0 var(--space-3);">
+            <span class="rr-brand-mark" aria-hidden="true">
+              <img src="/images/rupeeroot-logo.png" alt="RupeeRoot logo" class="rr-brand-logo" />
+            </span>
+            <span>RupeeRoot</span>
+          </a>
+          <p class="text-secondary" style="margin:0; font-size:var(--text-sm); max-width:290px;">
+            Track money, understand spending, control budgets, and grow savings in INR with zero clutter.
+          </p>
+        </div>
+
+        <div class="rr-footer-col">
+          <h3>Product</h3>
+          <div class="rr-footer-links">
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="#security">Security</a>
+          </div>
+        </div>
+
+        <div class="rr-footer-col">
+          <h3>Modules</h3>
+          <div class="rr-footer-links">
+            <a href="/transactions.html" data-target-route="/transactions.html">Transactions &amp; CSV</a>
+            <a href="/budgets.html" data-target-route="/budgets.html">Monthly Budgets</a>
+            <a href="/recurring.html" data-target-route="/recurring.html">Recurring Bills</a>
+            <a href="/splits.html" data-target-route="/splits.html">Split &amp; IOUs</a>
+            <a href="/goals.html" data-target-route="/goals.html">Savings Goals</a>
+            <a href="/analytics.html" data-target-route="/analytics.html">Analytics</a>
+          </div>
+        </div>
+
+        <div class="rr-footer-col">
+          <h3>Account</h3>
+          <div class="rr-footer-links">
+            <button type="button" class="rr-footer-link-btn" data-open-auth="login">Sign in</button>
+            <button type="button" class="rr-footer-link-btn" data-open-auth="register">Create free account</button>
+            <a href="#top">Back to top</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="rr-footer-bottom">
+        <span>RupeeRoot</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Integrated Home Auth Modal (Sign In / Create Account) -->
+  <div class="rr-modal-backdrop" id="home-auth-modal" aria-hidden="true">
+    <div class="rr-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-heading" style="max-width:440px;">
+      <div class="rr-modal-header">
+        <div style="display:flex; align-items:center; gap:var(--space-3);">
+          <span class="rr-brand-mark" aria-hidden="true" style="width:32px; height:32px;">
+            <img src="/images/rupeeroot-logo.png" alt="RupeeRoot logo" class="rr-brand-logo" />
+          </span>
+          <div>
+            <h2 id="auth-modal-heading" style="line-height:1.2;">Sign in to RupeeRoot</h2>
+          </div>
+        </div>
+        <button type="button" class="rr-btn rr-btn-secondary rr-btn-icon" data-close-modal="home-auth-modal" aria-label="Close" style="border-radius:9999px; width:32px; height:32px; min-height:32px;">&times;</button>
+      </div>
+      <div class="rr-modal-body">
+        <div class="rr-auth-tabs" role="tablist">
+          <button type="button" class="rr-auth-tab active" id="tab-btn-login" role="tab" aria-selected="true">Sign in</button>
+          <button type="button" class="rr-auth-tab" id="tab-btn-register" role="tab" aria-selected="false">Create account</button>
+        </div>
+
+        <form id="home-login-form" novalidate>
+          <div class="rr-field">
+            <label class="rr-label" for="hl-email">Email</label>
+            <input class="rr-input" id="hl-email" type="email" autocomplete="email" placeholder="you@example.com" required />
+            <div class="rr-field-error" id="hl-err-email"></div>
+          </div>
+          <div class="rr-field">
+            <label class="rr-label" for="hl-password">Password</label>
+            <div class="rr-pw-wrap">
+              <input class="rr-input" id="hl-password" type="password" autocomplete="current-password" placeholder="Enter your password" style="padding-right:60px;" required />
+              <button type="button" class="rr-pw-toggle" data-toggle-pw="hl-password">Show</button>
+            </div>
+            <div class="rr-field-error" id="hl-err-password"></div>
+          </div>
+          <div class="rr-field-error" id="hl-form-error" style="margin-bottom:var(--space-3);"></div>
+          <button type="submit" class="rr-btn rr-btn-primary" id="hl-submit" style="width:100%;">Sign in</button>
+        </form>
+
+        <form id="home-register-form" novalidate style="display:none;">
+          <div class="rr-field">
+            <label class="rr-label" for="hr-name">Full name</label>
+            <input class="rr-input" id="hr-name" type="text" autocomplete="name" placeholder="Your full name" required />
+            <div class="rr-field-error" id="hr-err-fullName"></div>
+          </div>
+          <div class="rr-field">
+            <label class="rr-label" for="hr-email">Email</label>
+            <input class="rr-input" id="hr-email" type="email" autocomplete="email" placeholder="you@example.com" required />
+            <div class="rr-field-error" id="hr-err-email"></div>
+          </div>
+          <div class="rr-field">
+            <label class="rr-label" for="hr-password">Password</label>
+            <div class="rr-pw-wrap">
+              <input class="rr-input" id="hr-password" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" style="padding-right:60px;" required />
+              <button type="button" class="rr-pw-toggle" data-toggle-pw="hr-password">Show</button>
+            </div>
+            <div class="rr-field-error" id="hr-err-password"></div>
+          </div>
+          <div class="rr-field-error" id="hr-form-error" style="margin-bottom:var(--space-3);"></div>
+          <button type="submit" class="rr-btn rr-btn-primary" id="hr-submit" style="width:100%;">Create account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="/js/components/how-it-works/formatters.js"></script>
+  <script src="/js/components/how-it-works/WealthCardStack.js"></script>
+  <script src="/js/components/how-it-works/ExpenseDonutChart.js"></script>
+  <script src="/js/components/how-it-works/HowItWorksSection.js"></script>
+  <script src="/js/components/dashboard-preview/TrendLineCard.js"></script>
+  <script src="/js/components/dashboard-preview/ProgressRingsCard.js"></script>
+  <script src="/js/components/dashboard-preview/RecentTransactionsCard.js"></script>
+  <script src="/js/components/dashboard-preview/SpendingCalendarCard.js"></script>
+  <script src="/js/components/dashboard-preview/CategoryBreakdownCard.js"></script>
+  <script src="/js/components/dashboard-preview/DashboardPreviewSection.js"></script>
+  <script src="/js/ui.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      window.RRComponents?.HowItWorksSection?.mount(document.getElementById('how-it-works'));
+      window.RRComponents?.DashboardPreviewSection?.mount(document.getElementById('dashboard-preview'));
+      const loginTab = document.getElementById('tab-btn-login');
+      const regTab = document.getElementById('tab-btn-register');
+      const loginForm = document.getElementById('home-login-form');
+      const regForm = document.getElementById('home-register-form');
+      const heading = document.getElementById('auth-modal-heading');
+      let isAuthenticated = false;
+
+      function sanitizeNext(raw) {
+        return raw && raw.startsWith('/') && !raw.startsWith('//') ? raw : '/dashboard.html';
+      }
+      let pendingRedirect = sanitizeNext(new URLSearchParams(window.location.search).get('next'));
+
+      function setMode(mode) {
+        const isLogin = mode !== 'register';
+        loginTab.classList.toggle('active', isLogin);
+        regTab.classList.toggle('active', !isLogin);
+        loginTab.setAttribute('aria-selected', String(isLogin));
+        regTab.setAttribute('aria-selected', String(!isLogin));
+        loginForm.style.display = isLogin ? 'block' : 'none';
+        regForm.style.display = isLogin ? 'none' : 'block';
+        heading.textContent = isLogin ? 'Sign in to RupeeRoot' : 'Create your RupeeRoot account';
+      }
+
+      function openAuth(mode) {
+        setMode(mode);
+        RR.openModal('home-auth-modal');
+        setTimeout(() => {
+          document.getElementById(mode === 'register' ? 'hr-name' : 'hl-email')?.focus();
+        }, 40);
+      }
+
+      loginTab.addEventListener('click', () => setMode('login'));
+      regTab.addEventListener('click', () => setMode('register'));
+      document.querySelectorAll('[data-open-auth]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pendingRedirect = '/dashboard.html';
+          openAuth(btn.getAttribute('data-open-auth'));
+        });
+      });
+
+      document.querySelectorAll('[data-target-route]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          const target = sanitizeNext(el.getAttribute('data-target-route'));
+          if (isAuthenticated) {
+            if (el.tagName !== 'A') {
+              window.location.href = target;
+            }
+            return;
+          }
+          e.preventDefault();
+          pendingRedirect = target;
+          openAuth('login');
+        });
+      });
+
+      document.getElementById('home-export-csv')?.addEventListener('click', async () => {
+        if (!isAuthenticated) {
+          pendingRedirect = '/transactions.html?export=1';
+          openAuth('login');
+          return;
+        }
+        try {
+          await RR.downloadCsv('/api/transactions/export');
+        } catch (err) {
+          RR.toast(err.message || 'CSV export failed', 'error');
+        }
+      });
+
+      document.querySelectorAll('[data-toggle-pw]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const inp = document.getElementById(btn.getAttribute('data-toggle-pw'));
+          if (!inp) return;
+          const show = inp.type === 'password';
+          inp.type = show ? 'text' : 'password';
+          btn.textContent = show ? 'Hide' : 'Show';
+        });
+      });
+
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('hl-submit');
+        const formErr = document.getElementById('hl-form-error');
+        const emailErr = document.getElementById('hl-err-email');
+        const passErr = document.getElementById('hl-err-password');
+        [formErr, emailErr, passErr].forEach((el) => { el.textContent = ''; });
+
+        const email = document.getElementById('hl-email').value.trim();
+        const password = document.getElementById('hl-password').value;
+        if (!email) { emailErr.textContent = 'Email is required'; return; }
+        if (!password) { passErr.textContent = 'Password is required'; return; }
+
+        await RR.withSubmitLock(btn, async () => {
+          try {
+            await RR.api('/api/auth/login', {
+              method: 'POST',
+              skipAuthRedirect: true,
+              body: JSON.stringify({ email, password })
+            });
+            window.location.href = pendingRedirect;
+          } catch (err) {
+            formErr.textContent = err.message || 'Invalid email or password';
+          }
+        });
+      });
+
+      regForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('hr-submit');
+        const formErr = document.getElementById('hr-form-error');
+        const nameErr = document.getElementById('hr-err-fullName');
+        const emailErr = document.getElementById('hr-err-email');
+        const passErr = document.getElementById('hr-err-password');
+        [formErr, nameErr, emailErr, passErr].forEach((el) => { el.textContent = ''; });
+
+        const fullName = document.getElementById('hr-name').value.trim();
+        const email = document.getElementById('hr-email').value.trim();
+        const password = document.getElementById('hr-password').value;
+        if (!fullName) { nameErr.textContent = 'Full name is required'; return; }
+        if (!email) { emailErr.textContent = 'Email is required'; return; }
+        if (password.length < 8) { passErr.textContent = 'Password must be at least 8 characters'; return; }
+
+        await RR.withSubmitLock(btn, async () => {
+          try {
+            await RR.api('/api/auth/register', {
+              method: 'POST',
+              skipAuthRedirect: true,
+              body: JSON.stringify({ fullName, email, password })
+            });
+            window.location.href = pendingRedirect;
+          } catch (err) {
+            if (err.fieldErrors) {
+              if (err.fieldErrors.fullName) nameErr.textContent = err.fieldErrors.fullName;
+              if (err.fieldErrors.email) emailErr.textContent = err.fieldErrors.email;
+              if (err.fieldErrors.password) passErr.textContent = err.fieldErrors.password;
+            }
+            formErr.textContent = err.message || 'Registration failed';
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-preview-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-preview-mode');
+          document.querySelectorAll('[data-preview-mode]').forEach((b) => b.classList.toggle('active', b === btn));
+          const isQ = mode === 'quarterly';
+          document.getElementById('preview-period-badge').textContent = isQ ? 'Quarterly Snapshot' : 'Monthly Snapshot';
+          document.getElementById('preview-balance').textContent = isQ ? '₹68,400' : '₹24,500';
+          document.getElementById('preview-budget-text').textContent = isQ ? '₹9,600 / ₹15,000' : '₹3,200 / ₹5,000';
+          document.getElementById('preview-budget-bar').style.width = isQ ? '64%' : '64%';
+          document.getElementById('preview-safe-spend').textContent = isQ ? '₹590 / day' : '₹610 / day';
+          document.getElementById('preview-ef-status').textContent = isQ ? '82% funded' : '72% funded';
+        });
+      });
+
+      // Check existing session
+      try {
+        await RR.api('/api/auth/me', { skipAuthRedirect: true });
+        isAuthenticated = true;
+        document.getElementById('home-guest-actions').style.display = 'none';
+        document.getElementById('home-user-actions').style.display = 'flex';
+      } catch (_) {
+        const authParam = new URLSearchParams(window.location.search).get('auth');
+        if (authParam === 'login' || authParam === 'register') {
+          openAuth(authParam);
+        }
+      }
+
+      document.getElementById('home-logout-btn')?.addEventListener('click', async () => {
+        try {
+          await RR.api('/api/auth/logout', { method: 'POST', skipAuthRedirect: true });
+        } catch (_) {}
+        window.location.reload();
+      });
+    });
+  </script>
+</body>
+</html>

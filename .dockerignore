@@ -1,0 +1,9 @@
+.git
+.gitignore
+.env
+.agent
+.vscode
+docs
+target
+*.log
+.DS_Store

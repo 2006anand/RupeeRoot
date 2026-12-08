@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recurring Bills &amp; Income — RupeeRoot</title>
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div class="rr-sidebar-backdrop" id="rr-sidebar-backdrop"></div>
+  <div class="rr-app">
+    <aside class="rr-sidebar" id="rr-sidebar"></aside>
+    <div class="rr-content-col">
+      <header class="rr-header" id="rr-header"></header>
+      <main class="rr-main">
+        <section id="recurring-grid" class="rr-grid-3">
+          <article class="rr-card" style="grid-column: 1 / -1;">
+            <div class="rr-empty-state">
+              <h3>No recurring items yet</h3>
+              <p>Add monthly rent, subscriptions, or stipend entries to log them in one click.</p>
+              <button type="button" class="rr-btn rr-btn-primary rr-btn-sm" id="empty-add-rec">Add recurring item</button>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="rr-modal-backdrop" id="rec-modal" aria-hidden="true">
+    <div class="rr-modal" role="dialog" aria-modal="true" aria-labelledby="rec-modal-title">
+      <div class="rr-modal-header">
+        <h2 id="rec-modal-title">Add Recurring Item</h2>
+        <button type="button" class="rr-btn rr-btn-ghost rr-btn-icon" data-close-modal="rec-modal" aria-label="Close">&times;</button>
+      </div>
+      <form id="rec-form">
+        <input type="hidden" id="rec-id" />
+        <div class="rr-modal-body rr-form-grid">
+          <div class="rr-field rr-field-full">
+            <label class="rr-label" for="rec-title">Title</label>
+            <input class="rr-input" id="rec-title" type="text" maxlength="100" placeholder="PG Rent or Spotify Plan" required />
+          </div>
+          <div class="rr-field">
+            <label class="rr-label" for="rec-type">Type</label>
+            <select class="rr-select" id="rec-type" required>
+              <option value="EXPENSE">Expense</option>
+              <option value="INCOME">Income</option>
+            </select>
+          </div>
+          <div class="rr-field">
+            <label class="rr-label" for="rec-amount">Amount (&#8377;)</label>
+            <input class="rr-input" id="rec-amount" type="number" step="0.01" min="0.01" required />
+          </div>
+          <div class="rr-field">
+            <label class="rr-label" for="rec-category">Category</label>
+            <select class="rr-select" id="rec-category" required></select>
+          </div>
+          <div class="rr-field">
+            <label class="rr-label" for="rec-method">Payment Method</label>
+            <select class="rr-select" id="rec-method" required></select>
+          </div>
+          <div class="rr-field">
+            <label class="rr-label" for="rec-day">Day of Month (1–28)</label>
+            <input class="rr-input" id="rec-day" type="number" min="1" max="28" value="1" required />
+          </div>
+          <div class="rr-field" style="margin-bottom:0;">
+            <label class="rr-label" for="rec-due">Next Due Date</label>
+            <input class="rr-input" id="rec-due" type="date" />
+          </div>
+        </div>
+        <div class="rr-modal-footer">
+          <button type="button" class="rr-btn rr-btn-secondary" data-close-modal="rec-modal">Cancel</button>
+          <button type="submit" class="rr-btn rr-btn-primary" id="rec-submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/ui.js"></script>
+  <script src="/js/shell.js"></script>
+  <script src="/js/recurring.js"></script>
+</body>
+</html>
