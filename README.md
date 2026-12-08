@@ -1,4 +1,4 @@
-# RupeeRoot (`Rupeeeee`)
+# RupeeRoot 
 
 Personal finance web application in **INR (`₹`)** built with **Java 21**, **Spring Boot 3.4.3**, **PostgreSQL**, **Flyway**, and a responsive **Aqua Breeze** frontend powered by **Vanilla HTML/CSS/JS**, **Chart.js 4**, and **GSAP ScrollTrigger**.
 
